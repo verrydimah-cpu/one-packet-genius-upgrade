@@ -38,6 +38,11 @@ sentence on a concrete flavor image, rich tonkotsu. The full
 candidates, character counts, tournament, and revisions are recorded
 in the `main.py` docstring.
 
+Revision 3 (post-check polish) re-reviewed the sentence for the single
+Kewpie-emulsion upgrade, practicality, and sensory detail, and retained
+it verbatim at 162/180 characters; the writer code was hardened with an
+explicit length assert and an explicit UTF-8 byte write.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
