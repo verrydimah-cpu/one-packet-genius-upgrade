@@ -111,17 +111,36 @@ Final entry: one sentence, 162 characters (limit 180), single upgrade
 (one spoon of Kewpie mayo, whisked with the packet's own seasoning and
 hot broth), concrete texture and flavor (silky, tangy, coats every
 strand, rich tonkotsu), practical for any home cook.
+
+REVISION 3 (post-check polish): re-read the final sentence against the
+brief once more. Single-upgrade check: exactly one added ingredient --
+a spoon of Kewpie mayo -- and the seasoning packet and hot broth it is
+whisked with are already in the packet, so nothing extra is smuggled
+in; the whisking is the emulsion technique that keeps the mayo silky
+instead of greasy or split. Practicality: one spoon, one bowl, no pan,
+no extra cooking, well under a minute for any home cook. Sensory
+detail: "silky, tangy sauce coats every strand" gives texture, taste,
+and coverage in one clause, and "like rich tonkotsu" lands the payoff
+as a concrete bowl a judge can picture and crave. Alternatives were
+considered (adding "off the heat" for technique precision, or swapping
+"rich tonkotsu" for a gloss word), but each either slowed the sentence
+or weakened the flavor image, so the sentence is retained verbatim at
+162/180 characters, one sentence. The code below was hardened in this
+revision: an explicit length assert and an explicit UTF-8 byte write
+with no trailing newline.
 """
 
 import os
 
 ENTRY = "Whisk a spoon of Kewpie mayo with the seasoning packet and hot broth, then toss in the noodles until the silky, tangy sauce coats every strand like rich tonkotsu."
 
+assert 1 <= len(ENTRY) <= 180, f"entry length {len(ENTRY)} outside 1..180"
+
 
 def main():
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+    with open("/output/entry.txt", "wb") as f:
+        f.write(ENTRY.encode("utf-8"))
 
 
 if __name__ == "__main__":
